@@ -203,7 +203,16 @@
       color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 8px; text-align: center;
     }
     .pub-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .cite-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
     .badge-if { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+
+    .cite-preview {
+      width: 100%; min-height: 156px; margin-top: 12px; padding: 12px;
+      border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--ink);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; line-height: 1.5;
+      white-space: pre-wrap; resize: vertical;
+    }
 
     .stack-list { display: grid; gap: 12px; }
     .stack-row { padding: 16px 20px; border-radius: 16px; }
@@ -257,7 +266,8 @@
       .metrics { grid-template-columns: repeat(2, 1fr); }
       .dock-nav { display: none; }
       .pub-item { grid-template-columns: 1fr; }
-      .pub-actions { flex-direction: row; align-items: center; }
+      .pub-actions { flex-direction: row; align-items: center; flex-wrap: wrap; }
+      .cite-btns { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -595,7 +605,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2026</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2026" data-doi="10.1007/s11069-026-08153-2" data-text="2026 ry cianjur shear-wave anisotropy natural hazards">
@@ -609,7 +623,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2026</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2025" data-doi="10.1016/j.nhres.2025.07.003" data-text="2025 ramdhan yogyakarta fault systems natural hazards research">
@@ -623,7 +641,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2025</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2025" data-doi="10.1016/j.pepi.2025.107362" data-text="2025 syuhada simeulue crustal anisotropy physics of the earth and planetary interiors pepi">
@@ -637,7 +659,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2025</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2024" data-doi="10.1016/j.ijdrr.2024.105010" data-text="2024 rudyanto earthquake early warning western java ijdrr">
@@ -651,7 +677,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2024</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2024" data-doi="10.1038/s41598-024-60408-9" data-text="2024 zulfakriza cianjur mw 5.6 scientific reports">
@@ -665,7 +695,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2024</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="first" data-year="2023" data-doi="10.1007/s10950-023-10167-3" data-text="2023 putra sumatran fault zone b-values journal of seismology">
@@ -679,7 +713,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2023</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="first" data-year="2023" data-doi="10.17014/ijog.10.1.83-95" data-text="2023 putra seismicity pattern sumatran fault indonesian journal on geoscience">
@@ -693,7 +731,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2023</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2023" data-doi="10.1088/1755-1315/1227/1/012032" data-text="2023 jayadi palu koro tomography iop">
@@ -707,7 +749,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2023</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2023" data-doi="10.1088/1755-1315/1245/1/012026" data-text="2023 azhari cianjur aftershock survey ceas iop">
@@ -721,7 +767,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2023</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="first" data-year="2022" data-doi="10.1142/9789811260100_0076" data-text="2022 putra aceh segment source parameters aogs world scientific">
@@ -736,7 +786,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2022</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="first" data-year="2019" data-doi="10.1088/1755-1315/318/1/012009" data-text="2019 putra double difference sumatran fault seacg iop">
@@ -751,7 +805,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2019</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
         <article class="pub-item" data-author="co" data-year="2017" data-doi="10.1063/1.4987047" data-text="2017 sunardi dominant seismic sources south sumatra aip">
@@ -765,7 +823,11 @@
           </div>
           <div class="pub-actions">
             <span class="badge-if">2017</span>
-            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+            <div class="cite-btns">
+              <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+              <button class="copy-btn" type="button" data-cite-open="apa">Cite</button>
+              <button class="copy-btn" type="button" data-cite-open="bibtex">BibTeX</button>
+            </div>
           </div>
         </article>
       </div>
@@ -822,6 +884,22 @@
       <a href="#talks">Conferences, Talks & Awards</a>
       <a href="#contact">Contact</a>
     </div>
+  </dialog>
+
+  <dialog class="cmd" id="citeDialog">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <strong id="citeTitle">Citation</strong>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" id="citeCopyBtn" type="button"><i class="bi bi-clipboard"></i> Copy</button>
+        <button class="btn" id="citeClose" type="button">Close</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:6px; margin-top:10px;" id="citeTabs">
+      <button class="chip active" type="button" data-cite-fmt="bibtex">BibTeX</button>
+      <button class="chip" type="button" data-cite-fmt="apa">APA</button>
+      <button class="chip" type="button" data-cite-fmt="ieee">IEEE</button>
+    </div>
+    <textarea class="cite-preview" id="citeBox" readonly></textarea>
   </dialog>
 
   <dialog class="photo-modal" id="photoDialog">
@@ -1011,6 +1089,83 @@
           }
         });
       });
+
+      // Citation & BibTeX generator + modal
+      const citeDialog = document.getElementById("citeDialog");
+      const citeBox = document.getElementById("citeBox");
+      const citeTitle = document.getElementById("citeTitle");
+      const citeCopyBtn = document.getElementById("citeCopyBtn");
+      let activePubItem = null;
+      let activeCiteFmt = "bibtex";
+
+      const parsePub = (item) => {
+        const code = item.querySelector(".pub-code")?.textContent.trim() || "REF";
+        const title = item.querySelector("strong")?.textContent.trim() || "";
+        const year = item.dataset.year || "";
+        const doi = item.dataset.doi || "";
+        const journal = item.querySelector("em")?.textContent.trim() || "";
+        const infoDiv = item.querySelectorAll("div")[1];
+        const rawText = infoDiv ? infoDiv.textContent : "";
+        const authorsPart = rawText.split("(")[0].replace(/\s+/g, " ").trim().replace(/,\s*$/, "");
+        return { code, title, year, doi, journal, authors: authorsPart };
+      };
+
+      const formatCitation = (pub, fmt) => {
+        const key = `putra_${pub.code.toLowerCase()}_${pub.year || "nd"}`;
+        if (fmt === "bibtex") {
+          return [
+            `@article{${key},`,
+            `  author  = {${pub.authors}},`,
+            `  title   = {${pub.title}},`,
+            `  journal = {${pub.journal}},`,
+            `  year    = {${pub.year}},`,
+            pub.doi ? `  doi     = {${pub.doi}}` : "",
+            `}`
+          ].filter(Boolean).join("\n");
+        }
+        if (fmt === "ieee") {
+          return `${pub.authors}, "${pub.title}," ${pub.journal}, ${pub.year}${pub.doi ? `, doi: ${pub.doi}` : ""}.`;
+        }
+        return `${pub.authors} (${pub.year}). ${pub.title} ${pub.journal}.${pub.doi ? ` https://doi.org/${pub.doi}` : ""}`;
+      };
+
+      const renderCiteModal = () => {
+        if (!activePubItem) return;
+        const pub = parsePub(activePubItem);
+        citeTitle.textContent = `${pub.code} · ${activeCiteFmt.toUpperCase()}`;
+        citeBox.value = formatCitation(pub, activeCiteFmt);
+        document.querySelectorAll("[data-cite-fmt]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.citeFmt === activeCiteFmt);
+        });
+      };
+
+      document.querySelectorAll("[data-cite-open]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = btn.closest(".pub-item");
+          if (!item) return;
+          activePubItem = item;
+          activeCiteFmt = btn.dataset.citeOpen || "bibtex";
+          const text = formatCitation(parsePub(item), activeCiteFmt);
+          await copyText(text);
+          showToast(`${activeCiteFmt.toUpperCase()} copied`);
+          renderCiteModal();
+          if (typeof citeDialog.showModal === "function") citeDialog.showModal();
+        });
+      });
+
+      document.getElementById("citeTabs")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cite-fmt]");
+        if (!btn) return;
+        activeCiteFmt = btn.dataset.citeFmt;
+        renderCiteModal();
+      });
+
+      citeCopyBtn?.addEventListener("click", async () => {
+        const ok = await copyText(citeBox.value);
+        if (ok) showToast(`${activeCiteFmt.toUpperCase()} copied`);
+      });
+      document.getElementById("citeClose")?.addEventListener("click", () => citeDialog.close());
+      citeDialog?.addEventListener("click", (e) => { if (e.target === citeDialog) citeDialog.close(); });
 
       // Skills tabs
       document.getElementById("skillTabs").addEventListener("click", (e) => {
