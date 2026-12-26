@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ade Surya Putra — Researcher, Seismologist (BRIN)</title>
+  <meta name="description" content="Curriculum Vitae and research portfolio of Ade Surya Putra, Researcher at BRIN (Research Center for Geological Disaster).">
+  <meta property="og:title" content="Ade Surya Putra — BRIN Researcher CV">
+  <meta property="og:description" content="Earthquake source physics, b-value, hypocenter relocation, seismic software (SeisTrimmer), and EEWS.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #eceae2;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: rgba(17, 24, 39, 0.12);
+      --accent: #0f5c6e;
+      --accent-soft: rgba(15, 92, 110, 0.1);
+      --accent-2: #b45309;
+      --glow: rgba(15, 92, 110, 0.18);
+      --radius: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #070b11;
+      --surface: #0e1520;
+      --surface-2: #152030;
+      --ink: #e5edf5;
+      --muted: #94a3b8;
+      --line: rgba(226, 232, 240, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-2: #34d399;
+      --glow: rgba(56, 189, 248, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      transition: background 350ms var(--ease), color 350ms var(--ease);
+    }
+
+    .progress-rail {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 80ms linear;
+    }
+
+    .dock {
+      position: sticky; top: 14px; z-index: 70; max-width: 1180px; margin: 14px auto 0;
+      padding: 10px 16px; border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(14px); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 12px 32px -16px var(--glow);
+    }
+
+    .dock-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.92rem; white-space: nowrap;
+    }
+    .dock-avatar {
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid var(--accent); background: var(--surface-2);
+    }
+
+    .dock-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    .dock-nav a {
+      text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; transition: background 200ms ease, color 200ms ease;
+    }
+    .dock-nav a:hover, .dock-nav a.active { background: var(--accent-soft); color: var(--accent); }
+
+    .dock-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-size: 0.83rem; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 220ms var(--ease), border-color 220ms ease, background 220ms ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+    [data-theme="dark"] .btn-primary { color: #051018; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 96px; }
+    .hero { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 18px; margin-top: 10px; align-items: stretch; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; position: relative; overflow: hidden;
+    }
+
+    .hero-main::after {
+      content: ""; position: absolute; inset: auto -90px -90px auto; width: 260px; height: 260px;
+      border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); pointer-events: none;
+    }
+
+    .kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+    h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.08; margin: 10px 0 12px; letter-spacing: -0.02em; }
+    .rotator { font-family: "IBM Plex Mono", monospace; font-size: 0.94rem; color: var(--accent-2); min-height: 1.6em; margin-bottom: 14px; }
+    .cursor { display: inline-block; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+    .metric { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+    .metric strong { display: block; font-size: 1.2rem; font-family: "Fraunces", serif; }
+    .metric span { font-size: 0.76rem; color: var(--muted); }
+
+    .profile-side { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; }
+    .photo-frame { display: flex; gap: 14px; align-items: center; }
+    .photo-frame img {
+      width: 96px; height: 96px; border-radius: 16px; object-fit: cover;
+      border: 1.5px solid var(--line); cursor: zoom-in; flex-shrink: 0; background: var(--surface-2);
+    }
+    .mail-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.83rem; margin-top: 2px; }
+    .copy-btn {
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+      border-radius: 6px; padding: 1px 7px; font-size: 0.72rem; cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    .idx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .idx-link {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 11px 6px; border-radius: 12px; border: 1px solid var(--line);
+      text-decoration: none; color: var(--ink); font-size: 0.74rem; font-weight: 600;
+      background: var(--surface); transition: transform 200ms var(--ease), border-color 200ms ease, color 200ms ease;
+    }
+    .idx-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .idx-link i { font-size: 1.2rem; }
+
+    .group-box { padding: 13px 15px; border-radius: 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 0.84rem; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta-pill {
+      flex: 1 1 auto; text-align: center; padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--line); font-size: 0.78rem; color: var(--muted);
+    }
+    .meta-pill strong { color: var(--ink); font-family: "IBM Plex Mono", monospace; }
+
+    section { margin-top: 52px; scroll-margin-top: 84px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .sec-head h2 { font-family: "Fraunces", serif; font-size: 1.8rem; margin: 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .skill-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+    [data-theme="dark"] .chip.active { color: #051018; }
+
+    .skill-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .meter { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 10px; }
+    .meter > i { display: block; height: 100%; width: var(--pct, 85%); background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: inherit; }
+
+    .timeline-item { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--line); }
+    .timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: -6px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .meta-tag { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--accent); }
+
+    .pub-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .pub-search {
+      flex: 1 1 240px; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit;
+    }
+    .pub-status { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .pub-item {
+      display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: start;
+      padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
+      margin-bottom: 10px; transition: transform 220ms var(--ease), border-color 220ms ease;
+    }
+    .pub-item:hover { transform: translateX(4px); border-color: var(--accent); }
+    .pub-code {
+      font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
+      color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 8px; text-align: center;
+    }
+    .pub-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .badge-if { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+
+    .stack-list { display: grid; gap: 12px; }
+    .stack-row { padding: 16px 20px; border-radius: 16px; }
+    .proto-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600;
+    }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    dialog.cmd, dialog.photo-modal {
+      border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+      background: var(--surface); color: var(--ink);
+    }
+    dialog.cmd { width: min(560px, 92vw); }
+    dialog.photo-modal { width: min(520px, 92vw); text-align: center; }
+    dialog.photo-modal img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+    .cmd-input {
+      width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit;
+    }
+    .cmd-list { display: grid; gap: 6px; margin-top: 10px; }
+    .cmd-list a {
+      padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none;
+      background: var(--surface-2); font-size: 0.9rem; border: 1px solid transparent;
+    }
+    .cmd-list a[aria-selected="true"], .cmd-list a:hover {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+
+    .toast {
+      position: fixed; right: 18px; bottom: 18px; z-index: 120;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600;
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      max-width: 1180px; margin: 48px auto 32px; padding: 20px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.88rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .dock-nav { display: none; }
+      .pub-item { grid-template-columns: 1fr; }
+      .pub-actions { flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress-rail" id="progressRail"></div>
+
+  <header class="dock">
+    <a class="dock-brand" href="#hero">
+      <img class="dock-avatar" src="assets/img/profile.jpg" alt="Ade Surya Putra">
+      <span>Ade Surya Putra</span>
+    </a>
+
+    <nav class="dock-nav" aria-label="Primary">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#ip">Kekayaan Intelektual</a>
+      <a href="#grants">Dana Hibah</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="dock-actions">
+      <button class="btn" id="cmdBtn" type="button" title="Command jump (Ctrl+K)"><i class="bi bi-command"></i></button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn-primary" href="assets/cv.pdf"><i class="bi bi-file-earmark-pdf"></i><span>CV PDF</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="card hero-main reveal">
+        <span class="kicker">BRIN · Research Center for Geological Disaster</span>
+        <h1>Ade Surya Putra</h1>
+        <div class="rotator">Focus: <span id="typedTarget"></span><span class="cursor">|</span></div>
+        <p style="color:var(--muted); margin:0;">
+          Researcher in the Research Organization of Earth Sciences and Maritime, National Research and Innovation
+          Agency (BRIN), Indonesia. Specializing in earthquake source characteristics, b-value distributions,
+          hypocenter relocation, coda attenuation, seismic phase picking, and earthquake early warning systems (EEWS).
+        </p>
+
+        <div class="metrics">
+          <div class="metric"><strong data-count="3.92" data-decimals="2">3.92</strong><span>Ph.D. GPA (ITB)</span></div>
+          <div class="metric"><strong data-count="13">13</strong><span>Publications</span></div>
+          <div class="metric"><strong data-count="5">5</strong><span>Hak Cipta (KI)</span></div>
+          <div class="metric"><strong data-count="3">3</strong><span>Hibah / Riset</span></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+          <a class="btn btn-primary" href="assets/cv.pdf"><i class="bi bi-file-earmark-pdf"></i> Download CV (PDF)</a>
+          <a class="btn" href="#ip"><i class="bi bi-patch-check"></i> Kekayaan Intelektual</a>
+          <a class="btn" href="#grants"><i class="bi bi-award"></i> Dana Hibah</a>
+        </div>
+      </div>
+
+      <aside class="card profile-side reveal">
+        <div class="photo-frame">
+          <img id="profilePhoto" src="assets/img/profile.jpg" alt="Foto Profil Ade Surya Putra">
+          <div style="min-width:0;">
+            <div class="kicker">Contacts & Domicile</div>
+            <div style="font-weight:700; font-size:1.05rem;">Tangerang, Banten, Indonesia</div>
+            <div class="mail-row">
+              <a href="mailto:ades014@brin.go.id">ades014@brin.go.id</a>
+              <button class="copy-btn" type="button" data-copy="ades014@brin.go.id" title="Salin email BRIN">Copy</button>
+            </div>
+            <div class="mail-row">
+              <a href="mailto:adesp.geo@gmail.com">adesp.geo@gmail.com</a>
+              <button class="copy-btn" type="button" data-copy="adesp.geo@gmail.com" title="Salin email Gmail">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="idx-grid">
+          <a class="idx-link" href="https://scholar.google.com/citations?user=SDaBQ0sAAAAJ" target="_blank" rel="noopener">
+            <i class="ai ai-google-scholar"></i>Scholar
+          </a>
+          <a class="idx-link" href="https://github.com/adxptra" target="_blank" rel="noopener">
+            <i class="bi bi-github"></i>GitHub
+          </a>
+          <a class="idx-link" href="https://orcid.org/0000-0002-1046-5341" target="_blank" rel="noopener">
+            <i class="ai ai-orcid"></i>ORCID
+          </a>
+          <a class="idx-link" href="https://twitter.com/adxptr" target="_blank" rel="noopener">
+            <i class="bi bi-twitter-x"></i>X
+          </a>
+          <a class="idx-link" href="https://www.researchgate.net/profile/Ade-Surya-Putra" target="_blank" rel="noopener">
+            <i class="ai ai-researchgate-square"></i>ResearchGate
+          </a>
+          <a class="idx-link" href="https://www.scopus.com/authid/detail.uri?authorId=57195487889" target="_blank" rel="noopener">
+            <i class="ai ai-scopus"></i>Scopus
+          </a>
+          <a class="idx-link" href="https://id.linkedin.com/in/ade-surya-putra-59320580" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin"></i>LinkedIn
+          </a>
+        </div>
+
+        <div class="group-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong>Current Group</strong>
+            <span class="kicker" style="font-size:0.7rem;">June 2025 – Present</span>
+          </div>
+          <span style="color:var(--muted);">Structure and Dynamics of the Earth's Crust · BRIN</span>
+        </div>
+
+        <div class="meta-pills">
+          <div class="meta-pill"><strong>3.92</strong> Ph.D. GPA</div>
+          <div class="meta-pill"><strong>13</strong> Papers</div>
+          <div class="meta-pill"><strong>5</strong> Hak Cipta</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="reveal">
+      <div class="sec-head"><h2>Education</h2></div>
+      <div class="card">
+        <div class="timeline-item">
+          <span class="meta-tag">Apr. 2019 – Oct. 2023 · GPA 3.92/4.00</span>
+          <h4>Ph.D. in Geophysical Engineering — Bandung Institute of Technology (ITB)</h4>
+          <p style="color:var(--muted); margin:4px 0 0;">
+            Supervisors: Prof. Nanang T. Puspito, Prof. Andri D. Nugraha, and Dr. David P. Sahara.<br>
+            Dissertation: <em>Earthquake Source Characteristics and b-value Distribution along the Sumatran Fault Zone</em>.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <span class="meta-tag">Aug. 2017 – Apr. 2019 · GPA 3.58/4.00</span>
+          <h4>M.Eng. in Geophysical Engineering — Bandung Institute of Technology (ITB)</h4>
+          <p style="color:var(--muted); margin:4px 0 0;">
+            Supervisors: Prof. Nanang T. Puspito and Prof. Andri D. Nugraha.<br>
+            Thesis: <em>Double-Difference Hypocenter Relocation along the Sumatran Fault Zone</em>.
+          </p>
+        </div>
+        <div class="timeline-item">
+          <span class="meta-tag">Aug. 2011 – Oct. 2015 · GPA 3.38/4.00</span>
+          <h4>B.Sc. in Physics — University of Sriwijaya (UNSRI)</h4>
+          <p style="color:var(--muted); margin:4px 0 0;">
+            Supervisor: Erni, B.Sc., M.Eng.<br>
+            Thesis: <em>Probabilistic Seismic Hazard Analysis (PSHA) in South Sumatra</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <div class="sec-head"><h2>Working Experience</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Research Appointments</h3>
+          <div class="timeline-item">
+            <span class="meta-tag">June 2025 – Now</span>
+            <h4>Researcher — BRIN</h4>
+            <p style="color:var(--muted); margin:0;">Research Center for Geological Disaster · Group: Structure and Dynamics of the Earth's Crust.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="meta-tag">May 2024 – May 2025</span>
+            <h4>Post-Doctoral Research Fellow — BRIN</h4>
+            <p style="color:var(--muted); margin:0;">Attenuation and dynamics of crustal along Sunda-Banda subduction zone.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="meta-tag">Oct. 2023 – Nov. 2024</span>
+            <h4>Research Assistant — Vulcanology & Geothermal Lab, ITB</h4>
+            <p style="color:var(--muted); margin:0;">Database curation for AI auto-detection and picking for INA Tsunami and Early Warning System (EEWS).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Teaching & Lab Assistantships</h3>
+          <div class="timeline-item">
+            <span class="meta-tag">Aug. 2023 – Dec. 2023 · ITB Jatinangor</span>
+            <h4>Assistant for Introductory Programming Course</h4>
+            <p style="color:var(--muted); margin:0;">Python fundamentals, coding exercise guidance, and debugging support.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="meta-tag">Aug. 2013 – Aug. 2015 · UNSRI</span>
+            <h4>Laboratory Assistant — Computational Physics Lab</h4>
+            <p style="color:var(--muted); margin:0;">Teaching basic programming with C++ and MATLAB.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kekayaan Intelektual -->
+    <section id="ip" class="reveal">
+      <div class="sec-head">
+        <h2>Kekayaan Intelektual</h2>
+        <span class="kicker">Hak Cipta Program Komputer & Prototipe</span>
+      </div>
+      <div class="stack-list">
+        <div class="card stack-row">
+          <span class="meta-tag">Hak Cipta · EC002026280085 · 16 Desember 2026</span>
+          <h3 style="margin:4px 0;">SeisTrimmer v2.7</h3>
+          <p style="color:var(--muted); margin:0;">Program Komputer — Auto Sensor Edition untuk segmentasi dan normalisasi multi-sensor seismik.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Hak Cipta · EC002026209916 · 26 Oktober 2026</span>
+          <h3 style="margin:4px 0;">SPEKDAS v1.0</h3>
+          <p style="color:var(--muted); margin:0;">Spectral Karakteristik dari Distributed Acoustic Sensing (Program Komputer).</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Hak Cipta · EC002026140287 · 12 Agustus 2026</span>
+          <h3 style="margin:4px 0;">DIVOLCA.NET V.1: Platform Informasi Geospasial Kompleks Vulkanik Dieng</h3>
+          <p style="color:var(--muted); margin:0;">Program Komputer.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Hak Cipta · EC002025142802 · 5 Agustus 2025</span>
+          <h3 style="margin:4px 0;">gmt_pyplotter v2.0</h3>
+          <p style="color:var(--muted); margin:0;">Program Komputer.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Hak Cipta · EC002024250367 · 12 Desember 2024</span>
+          <h3 style="margin:4px 0;">Program Komputer W-SpecFit Untuk Analisa Atenuasi Sinyal Seismik</h3>
+          <p style="color:var(--muted); margin:0;">Program Komputer.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Prototipe Sistem</span>
+          <h3 style="margin:4px 0;">PROTOTIPE SMART-EEWS</h3>
+          <p style="color:var(--muted); margin:0;">Smart Earthquake Early Warning System.</p>
+          <span class="proto-pill"><i class="bi bi-cpu"></i> Prototype Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dana Hibah & Riset -->
+    <section id="grants" class="reveal">
+      <div class="sec-head">
+        <h2>Dana Hibah & Riset</h2>
+        <span class="kicker">Grants, Collaborations & Programs</span>
+      </div>
+      <div class="stack-list">
+        <div class="card stack-row">
+          <span class="meta-tag">Hibah RIIM Kompetisi 2026 · BRIN</span>
+          <h3 style="margin:4px 0;">Pengembangan Sistem Prosessing Peringatan Dini Gempa Earthquake Early Warning System (EEWS) di Jawa bagian Barat, Indonesia</h3>
+          <p style="color:var(--muted); margin:0;">
+            Mendukung kegiatan SATREPS <em>Development of End to End Earthquake Early Warning Response System</em> · Ade Surya Putra, Organisasi Riset Kebumian dan Maritim, BRIN.
+          </p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">20 – 31 Juli 2026 · Jepang · Pendanaan: JICA</span>
+          <h3 style="margin:4px 0;">Study Visit and Workshop Program related to the Research Project for Development of End-to-End Earthquake Early Warning System</h3>
+          <p style="color:var(--muted); margin:0;">Kegiatan hibah / kunjungan studi dan lokakarya internasional.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Tahun 2026 · Pendanaan: PPMI-FTTM ITB 2026</span>
+          <h3 style="margin:4px 0;">Tomografi Atenuasi Seismik Tiga Dimensi untuk Karakterisasi Sistem Magmatik Gunung Agung, Bali</h3>
+          <p style="color:var(--muted); margin:0;">Studi menggunakan gempa vulkanik-tektonik pasca-erupsi 2017–2019.</p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">2025 – 2029 · SATREPS (Groups C1.3 & C1.4)</span>
+          <h3 style="margin:4px 0;">Indonesia-Japan Earthquake Early Warning System Prototype</h3>
+          <p style="color:var(--muted); margin:0;">
+            Algorithm development and single-station processing for EEWS & response. Referrals: Dr. Nuraini Rahma Hanifa & Dr.rer.nat David P. Sahara.
+          </p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Oct. 2023 – Present · PuSGeN (PUPR)</span>
+          <h3 style="margin:4px 0;">National Centre for Earthquake Studies — Geophysics Working Group</h3>
+          <p style="color:var(--muted); margin:0;">
+            Revision of the 2017 National Seismic Hazard Maps of Indonesia & Indonesia Earthquake Compilation Catalogue Update 2023.
+          </p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">Dec. 2023 – Nov. 2024 · IDRIP AI Team</span>
+          <h3 style="margin:4px 0;">System Processing Development of InaTEWS Merah Putih</h3>
+          <p style="color:var(--muted); margin:0;">
+            Creating and managing earthquake parameter databases for AI training datasets; waveform labeling and QC.
+          </p>
+        </div>
+        <div class="card stack-row">
+          <span class="meta-tag">2018 – 2020 · PMDSU Research Grant (Ristekdikti)</span>
+          <h3 style="margin:4px 0;">Earthquake Hypocenter Determination in Sumatran Fault Zone</h3>
+          <p style="color:var(--muted); margin:0;">
+            Hypocenter determination for seismic hazard potential analysis along the Sumatran Fault Zone.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <div class="sec-head">
+        <h2>Computer Skills</h2>
+        <div class="skill-tabs" id="skillTabs">
+          <button class="chip active" data-group="all">All</button>
+          <button class="chip" data-group="prog">Programming</button>
+          <button class="chip" data-group="map">Mapping</button>
+          <button class="chip" data-group="media">Media & Docs</button>
+        </div>
+      </div>
+      <div class="skill-cards" id="skillCards">
+        <article class="card" data-group="prog">
+          <span class="kicker">Programming</span>
+          <h3>MATLAB, R, Python</h3>
+          <div class="meter"><i style="--pct:95%"></i></div>
+        </article>
+        <article class="card" data-group="map">
+          <span class="kicker">Mapping</span>
+          <h3>QGIS, ParaView, GMT, PyGMT</h3>
+          <div class="meter"><i style="--pct:94%"></i></div>
+        </article>
+        <article class="card" data-group="media">
+          <span class="kicker">Media Tools</span>
+          <h3>Illustrator, Photoshop, Premiere, LaTeX</h3>
+          <div class="meter"><i style="--pct:88%"></i></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="reveal">
+      <div class="sec-head">
+        <h2>Publications (Last 10 Years)</h2>
+        <span class="kicker">13 Indexed & Conference Papers</span>
+      </div>
+
+      <div class="pub-toolbar">
+        <input class="pub-search" id="pubSearch" type="search" placeholder="Search title, journal, year, or co-author...">
+        <button class="chip active" data-pub-filter="all">All (13)</button>
+        <button class="chip" data-pub-filter="first">First Author</button>
+        <button class="chip" data-pub-filter="recent">2024–2026</button>
+        <button class="btn" id="pubResetBtn" type="button" style="display:none;">Reset</button>
+      </div>
+      <div class="pub-status" id="pubStatus">Showing 13 of 13 publications</div>
+
+      <div id="pubList">
+        <article class="pub-item" data-author="co" data-year="2026" data-doi="10.15625/2615-9783/24522" data-text="2026 navisa jailolo automated earthquake detection vietnam journal of earth sciences">
+          <div class="pub-code">P01</div>
+          <div>
+            <strong>Automated earthquake detection and high-resolution catalog construction in the Jailolo volcanic region, Indonesia.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Navisa, S., Anggono, T., Syaifuddin, F., Triahadini, A., and <strong>Ade, S. P.</strong> (2026) ·
+              <a href="https://doi.org/10.15625/2615-9783/24522" target="_blank" rel="noopener" style="color:var(--accent);"><em>Vietnam Journal of Earth Sciences</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2026</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2026" data-doi="10.1007/s11069-026-08153-2" data-text="2026 ry cianjur shear-wave anisotropy natural hazards">
+          <div class="pub-code">P02</div>
+          <div>
+            <strong>Shear-wave anisotropy in the 2022 Mw 5.6 Cianjur earthquake area, Indonesia.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Ry, R. V., Nugraha, A. D., Muttaqy, F., Zulfakriza, Z., Palgunadi, K. H., Kusumawati, D., Lesmana, A., <strong>Putra, A. S.</strong>, Puspito, N. T., and Fatkhan, F. (2026) ·
+              <a href="https://doi.org/10.1007/s11069-026-08153-2" target="_blank" rel="noopener" style="color:var(--accent);"><em>Natural Hazards</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2026</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2025" data-doi="10.1016/j.nhres.2025.07.003" data-text="2025 ramdhan yogyakarta fault systems natural hazards research">
+          <div class="pub-code">P03</div>
+          <div>
+            <strong>Tracing fault systems from subsurface to surface in Yogyakarta and its surroundings, Indonesia.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Ramdhan, M., Priyobudi, P., Mukti, M. M., <strong>Putra, A. S.</strong>, Hidayat, E., Muttaqy, F., Syuhada, S., Hanif, M., Widiyantoro, S., Librian, V., Susilawati, A., Madrinovella, I., and Wandono, W. (2025) ·
+              <a href="https://doi.org/10.1016/j.nhres.2025.07.003" target="_blank" rel="noopener" style="color:var(--accent);"><em>Natural Hazards Research</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2025</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2025" data-doi="10.1016/j.pepi.2025.107362" data-text="2025 syuhada simeulue crustal anisotropy physics of the earth and planetary interiors pepi">
+          <div class="pub-code">P04</div>
+          <div>
+            <strong>Spatial variation of crustal anisotropy in Simeulue Island, Indonesia, from shear wave splitting analysis.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Syuhada, S., Muttaqy, F., Anggono, T., Pranata, B., Puspito, N. T., Ramdhan, M., Febriani, F., Ma'ruf Mukti, M., Dewi, C. N., Hasib, M., Prasetio, A. D., Aulia, A. N., and <strong>Putra, A. S.</strong> (2025) ·
+              <a href="https://doi.org/10.1016/j.pepi.2025.107362" target="_blank" rel="noopener" style="color:var(--accent);"><em>Physics of the Earth and Planetary Interiors</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2025</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2024" data-doi="10.1016/j.ijdrr.2024.105010" data-text="2024 rudyanto earthquake early warning western java ijdrr">
+          <div class="pub-code">P05</div>
+          <div>
+            <strong>Performance Test of a Pilot Earthquake Early Warning System in Western Java, Indonesia.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Rudyanto, A., Wijaya, A., Widiyantoro, S., Sahara, D. P., Rosalia, S., Wibowo, A., Pramono, S., and <strong>Putra, A. S.</strong> (2024) ·
+              <a href="https://doi.org/10.1016/j.ijdrr.2024.105010" target="_blank" rel="noopener" style="color:var(--accent);"><em>International Journal of Disaster Risk Reduction (IJDRR)</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2024</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2024" data-doi="10.1038/s41598-024-60408-9" data-text="2024 zulfakriza cianjur mw 5.6 scientific reports">
+          <div class="pub-code">P06</div>
+          <div>
+            <strong>Seismic Source Analysis of the Destructive Earthquake November 21, 2022, Mw 5.6 Cianjur (Indonesia) from Relocated Aftershock.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Zulfakriza, Nugraha A.D., Heryandoko N., Ry R.V., Muttaqy F., Andika A., Azhari M. F., <strong>Putra, A. S.</strong>, Palgunadi K. H., Cummins, P. R., Supendi P., Lesmana A., Sahara D. P., Puspito N.T. (2024) ·
+              <a href="https://www.nature.com/articles/s41598-024-60408-9" target="_blank" rel="noopener" style="color:var(--accent);"><em>Scientific Reports</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2024</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="first" data-year="2023" data-doi="10.1007/s10950-023-10167-3" data-text="2023 putra sumatran fault zone b-values journal of seismology">
+          <div class="pub-code">P07</div>
+          <div>
+            <strong>Segmentation of The Sumatran Fault Zone based on Spatial Variation of b-values.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              <strong>Putra, A. S.</strong>, Sahara, D. P., Nugraha, A. D., Puspito, N. T., Supendi, P., Heryandoko, N. (2023) ·
+              <a href="https://doi.org/10.1007/s10950-023-10167-3" target="_blank" rel="noopener" style="color:var(--accent);"><em>Journal of Seismology</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2023</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="first" data-year="2023" data-doi="10.17014/ijog.10.1.83-95" data-text="2023 putra seismicity pattern sumatran fault indonesian journal on geoscience">
+          <div class="pub-code">P08</div>
+          <div>
+            <strong>Seismicity Pattern of the Great Sumatran Fault System from Hypocenter Relocation of Regional Seismic Network.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              <strong>Putra, A. S.</strong>, Nugraha, A. D., Sahara, D. P., Puspito, N. T., Zulfakriza, Z., Muttaqy, F., Supendi, P., and Daryono, D. (2023) ·
+              <a href="https://doi.org/10.17014/ijog.10.1.83-95" target="_blank" rel="noopener" style="color:var(--accent);"><em>Indonesian Journal on Geoscience</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2023</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2023" data-doi="10.1088/1755-1315/1227/1/012032" data-text="2023 jayadi palu koro tomography iop">
+          <div class="pub-code">P09</div>
+          <div>
+            <strong>A Preliminary Tomography Inversion Study on the Palu Koro Fault, Central Sulawesi Using BMKG Seismic Network.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Jayadi, H., Santosa, B. J., Warnana, D. D., Zulfakriza, Z., Jamroni, R., Supendi, P., Rosalia, S., Muttaqy, F., Rachman, G., <strong>Putra, A. S.</strong>, Wijaya, A. D., and Meidji, I. U. (2023) ·
+              <a href="https://doi.org/10.1088/1755-1315/1227/1/012032" target="_blank" rel="noopener" style="color:var(--accent);"><em>IOP Conference Series: Earth and Environmental Science</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2023</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2023" data-doi="10.1088/1755-1315/1245/1/012026" data-text="2023 azhari cianjur aftershock survey ceas iop">
+          <div class="pub-code">P10</div>
+          <div>
+            <strong>Cianjur M5.6 Earthquake Aftershock Survey (CEAS) Using ITB Temporary Seismographs.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Azhari, M. F., Nugraha, A. D., Zulfakriza, Z., Ry, R. V., Lesmana, A., <strong>Putra, A. S.</strong>, Muttaqy, F., Heryandoko, N., Saputra, A., Mawadah, A., Putri, D. A., and Saputra, H. S. (2023) ·
+              <a href="https://doi.org/10.1088/1755-1315/1245/1/012026" target="_blank" rel="noopener" style="color:var(--accent);"><em>IOP Conference Series: Earth and Environmental Science</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2023</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="first" data-year="2022" data-doi="10.1142/9789811260100_0076" data-text="2022 putra aceh segment source parameters aogs world scientific">
+          <div class="pub-code">P11</div>
+          <div>
+            <strong>Preliminary result: source parameters for small-moderate earthquakes in aceh segment, sumatran fault zone (northern sumatra).</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              <strong>Putra, A. S.</strong>, Nugraha, A. D., Puspito, N. T., and Sahara, D. P. (2022) ·
+              18th Annual Meeting of the Asia Oceania Geosciences Society /
+              <a href="https://doi.org/10.1142/9789811260100_0076" target="_blank" rel="noopener" style="color:var(--accent);"><em>World Scientific</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2022</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="first" data-year="2019" data-doi="10.1088/1755-1315/318/1/012009" data-text="2019 putra double difference sumatran fault seacg iop">
+          <div class="pub-code">P12</div>
+          <div>
+            <strong>Preliminary Result of Hypocenter Relocation Using Double Difference Method along Sumatran Fault, Indonesia.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              <strong>Putra, A. S.</strong>, Nugraha, A. D., Puspito, N. T., and Triyoso, W. (2019) ·
+              Annual of Southeast Asian Conference on Geophysics, Bali /
+              <a href="https://doi.org/10.1088/1755-1315/318/1/012009" target="_blank" rel="noopener" style="color:var(--accent);"><em>IOP Conference Series: Earth and Environmental Science</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2019</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+        <article class="pub-item" data-author="co" data-year="2017" data-doi="10.1063/1.4987047" data-text="2017 sunardi dominant seismic sources south sumatra aip">
+          <div class="pub-code">P13</div>
+          <div>
+            <strong>Dominant seismic sources for the cities in South Sumatra.</strong>
+            <div style="color:var(--muted); font-size:0.9rem;">
+              Sunardi, B., Sakya, A. E., Masturyono, Murjaya, J., Rohadi, S., Shahzad, S., and <strong>Putra, A. S.</strong> (2017) ·
+              <a href="https://doi.org/10.1063/1.4987047" target="_blank" rel="noopener" style="color:var(--accent);"><em>AIP Conference Proceedings</em></a>
+            </div>
+          </div>
+          <div class="pub-actions">
+            <span class="badge-if">2017</span>
+            <button class="copy-btn" type="button" data-copy-doi>Copy DOI</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Talks & Awards -->
+    <section id="talks" class="reveal">
+      <div class="sec-head"><h2>Conferences, Talks & Awards</h2></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Conference & Guest Speaker</h3>
+          <div class="timeline-item"><span class="meta-tag">Sept. 2024 · Cirebon</span><p style="margin:2px 0 0;">SEACG 2024 Oral — Crustal Quality Factor in Sunda-Banda Arc Transition.</p></div>
+          <div class="timeline-item"><span class="meta-tag">Aug. 2024 · Bandung</span><p style="margin:2px 0 0;">Guest Speaker — Training Microearthquake (MEQ) for Geothermal System Monitoring.</p></div>
+          <div class="timeline-item"><span class="meta-tag">June 2022 · Jakarta</span><p style="margin:2px 0 0;">BMKG InaTEWS Sharing — Spectral Analysis on Moment Magnitude (Mw) Estimation.</p></div>
+          <div class="timeline-item"><span class="meta-tag">Aug. 2021 · Online</span><p style="margin:2px 0 0;">AOGS 18th Annual Meeting — Source Parameters in Aceh Segment, SFZ.</p></div>
+          <div class="timeline-item"><span class="meta-tag">May 2019 · Chiba</span><p style="margin:2px 0 0;">JpGU Poster — Hypocenter Location on Sumani & Sianok Segment (Oct-Tree).</p></div>
+          <div class="timeline-item"><span class="meta-tag">Aug. 2018 · Bali</span><p style="margin:2px 0 0;">SEACG 2018 Oral — Double-Difference Hypocenter Relocation, Sumatran Fault.</p></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Awards & Achievements</h3>
+          <div class="timeline-item"><span class="meta-tag">2017 – 2023</span><p style="margin:2px 0 0;"><strong>PMDSU Scholarship</strong> — Directorate General of Higher Education, Ministry of Education & Culture, Indonesia.</p></div>
+          <div class="timeline-item"><span class="meta-tag">2014 · Palembang</span><p style="margin:2px 0 0;"><strong>3rd Place, Scientific Poster Contest</strong> — Sundaland Resources (SLR) 2014 (Ultrasonic & XRD on Coal Seams).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <div class="sec-head"><h2>Contact</h2></div>
+      <div class="card" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center;">
+        <div>
+          <div><strong>Domicile:</strong> Tangerang, Banten, Indonesia</div>
+          <div><strong>Email:</strong> <a href="mailto:ades014@brin.go.id">ades014@brin.go.id</a> · <a href="mailto:adesp.geo@gmail.com">adesp.geo@gmail.com</a></div>
+          <div><strong>Scholar:</strong> <a href="https://scholar.google.com/citations?user=SDaBQ0sAAAAJ" target="_blank" rel="noopener">SDaBQ0sAAAAJ</a> · <strong>GitHub:</strong> <a href="https://github.com/adxptra" target="_blank" rel="noopener">adxptra</a> · <strong>X/Twitter:</strong> <a href="https://twitter.com/adxptr" target="_blank" rel="noopener">@adxptr</a></div>
+        </div>
+        <a class="btn btn-primary" href="assets/cv.pdf"><i class="bi bi-download"></i> Download CV (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cmd" id="cmdDialog">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>Quick Navigation</strong>
+      <button class="btn" id="cmdClose" type="button">Esc</button>
+    </div>
+    <input class="cmd-input" id="cmdInput" type="search" placeholder="Filter section...">
+    <div class="cmd-list" id="cmdList">
+      <a href="#education">Education (ITB & UNSRI)</a>
+      <a href="#experience">Working Experience</a>
+      <a href="#ip">Kekayaan Intelektual (5 Hak Cipta & SMART-EEWS)</a>
+      <a href="#grants">Dana Hibah (RIIM BRIN, JICA, PPMI ITB, SATREPS)</a>
+      <a href="#publications">Publications (P01–P13)</a>
+      <a href="#talks">Conferences, Talks & Awards</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </dialog>
+
+  <dialog class="photo-modal" id="photoDialog">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong>Ade Surya Putra</strong>
+      <button class="btn" id="photoClose" type="button">Close</button>
+    </div>
+    <img src="assets/img/profile.jpg" alt="Ade Surya Putra">
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <span>© Ade Surya Putra · CV updated June 5, 2026 (KI & Grants up to Dec 2026)</span>
+    <span>Press <kbd>Ctrl+K</kbd> for quick jump</span>
+  </footer>
+
+  <script>
+    (() => {
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      };
+
+      const copyText = async (text) => {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return ok;
+        }
+      };
+
+      // Theme persistence (localStorage + system preference)
+      const THEME_KEY = "cv_theme";
+      const themeBtn = document.getElementById("themeBtn");
+      const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        themeBtn.innerHTML = theme === "dark" ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>';
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      };
+      const savedTheme = (() => {
+        try { return localStorage.getItem(THEME_KEY); } catch (_) { return null; }
+      })();
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      themeBtn.addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      });
+
+      // Avatar fallback if image file is missing
+      const makeInitialsDataUrl = (initials = "AS") => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="100%" height="100%" fill="#0f5c6e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      };
+      document.querySelectorAll("img").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = "1";
+          img.src = makeInitialsDataUrl("AS");
+        });
+      });
+
+      // Typed rotator
+      const terms = ["EQ Source & b-value", "Hypocenter Relocation", "Coda Attenuation", "EEWS", "Phase Picking"];
+      const target = document.getElementById("typedTarget");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        target.textContent = terms[0];
+      } else {
+        let ti = 0, ci = 0, deleting = false;
+        const tick = () => {
+          const word = terms[ti];
+          target.textContent = deleting ? word.slice(0, --ci) : word.slice(0, ++ci);
+          let delay = deleting ? 55 : 95;
+          if (!deleting && ci === word.length) { deleting = true; delay = 1400; }
+          else if (deleting && ci === 0) { deleting = false; ti = (ti + 1) % terms.length; delay = 300; }
+          setTimeout(tick, delay);
+        };
+        tick();
+      }
+
+      // Metric counters on first reveal
+      const animateCount = (el) => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = "1";
+        const end = parseFloat(el.dataset.count || el.textContent);
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        if (Number.isNaN(end) || reducedMotion) return;
+        const startTime = performance.now();
+        const duration = 700;
+        const step = (now) => {
+          const p = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (end * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      // Scroll progress rail
+      const rail = document.getElementById("progressRail");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        rail.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      }, { passive: true });
+
+      // Reveal + active nav spy
+      const navLinks = [...document.querySelectorAll(".dock-nav a")];
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            e.target.querySelectorAll("[data-count]").forEach(animateCount);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      const setActiveNav = () => {
+        const y = window.scrollY + 140;
+        let currentId = "";
+        for (const sec of sections) {
+          if (sec.offsetTop <= y) currentId = sec.id;
+        }
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
+      };
+      window.addEventListener("scroll", setActiveNav, { passive: true });
+      setActiveNav();
+
+      // Copy buttons (emails & DOI)
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy;
+          const ok = await copyText(text);
+          if (ok) {
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            showToast(`Copied: ${text}`);
+            setTimeout(() => { btn.textContent = prev; }, 1200);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-copy-doi]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const item = btn.closest(".pub-item");
+          const doi = item?.dataset.doi;
+          if (!doi) return;
+          const ok = await copyText(`https://doi.org/${doi}`);
+          if (ok) {
+            const prev = btn.textContent;
+            btn.textContent = "Copied";
+            showToast(`DOI copied: ${doi}`);
+            setTimeout(() => { btn.textContent = prev; }, 1200);
+          }
+        });
+      });
+
+      // Skills tabs
+      document.getElementById("skillTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-group]");
+        if (!btn) return;
+        document.querySelectorAll("#skillTabs .chip").forEach((c) => c.classList.toggle("active", c === btn));
+        const g = btn.dataset.group;
+        document.querySelectorAll("#skillCards article").forEach((card) => {
+          card.style.display = (g === "all" || card.dataset.group === g) ? "" : "none";
+        });
+      });
+
+      // Publications search & filter
+      const pubSearch = document.getElementById("pubSearch");
+      const pubResetBtn = document.getElementById("pubResetBtn");
+      const pubStatus = document.getElementById("pubStatus");
+      const pubItems = [...document.querySelectorAll("#pubList .pub-item")];
+      let pubFilter = "all";
+
+      const applyPubFilter = () => {
+        const q = pubSearch.value.trim().toLowerCase();
+        let shown = 0;
+        pubItems.forEach((item) => {
+          const year = Number(item.dataset.year || 0);
+          const filterOk =
+            pubFilter === "all" ||
+            (pubFilter === "first" && item.dataset.author === "first") ||
+            (pubFilter === "recent" && year >= 2024);
+          const textOk = !q || item.dataset.text.includes(q) || item.textContent.toLowerCase().includes(q);
+          const visible = filterOk && textOk;
+          item.style.display = visible ? "" : "none";
+          if (visible) shown++;
+        });
+        pubStatus.textContent = `Showing ${shown} of ${pubItems.length} publications`;
+        pubResetBtn.style.display = (q || pubFilter !== "all") ? "" : "none";
+      };
+
+      pubSearch.addEventListener("input", applyPubFilter);
+      pubResetBtn.addEventListener("click", () => {
+        pubSearch.value = "";
+        pubFilter = "all";
+        document.querySelectorAll("[data-pub-filter]").forEach((b) => b.classList.toggle("active", b.dataset.pubFilter === "all"));
+        applyPubFilter();
+      });
+      document.querySelectorAll("[data-pub-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-pub-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+          pubFilter = btn.dataset.pubFilter;
+          applyPubFilter();
+        });
+      });
+
+      // Command palette with keyboard navigation
+      const cmd = document.getElementById("cmdDialog");
+      const cmdInput = document.getElementById("cmdInput");
+      const cmdLinks = [...document.querySelectorAll("#cmdList a")];
+      let cmdIndex = 0;
+
+      const visibleCmdLinks = () => cmdLinks.filter((a) => a.style.display !== "none");
+      const syncCmdSelection = (idx) => {
+        const list = visibleCmdLinks();
+        if (!list.length) return;
+        cmdIndex = ((idx % list.length) + list.length) % list.length;
+        cmdLinks.forEach((a) => a.setAttribute("aria-selected", "false"));
+        list[cmdIndex].setAttribute("aria-selected", "true");
+      };
+
+      const openCmd = () => {
+        if (typeof cmd.showModal !== "function") return;
+        cmdInput.value = "";
+        cmdLinks.forEach((a) => { a.style.display = ""; });
+        cmd.showModal();
+        cmdInput.focus();
+        syncCmdSelection(0);
+      };
+
+      document.getElementById("cmdBtn").addEventListener("click", openCmd);
+      document.getElementById("cmdClose").addEventListener("click", () => cmd.close());
+      cmd.addEventListener("click", (e) => { if (e.target === cmd) cmd.close(); });
+      cmdLinks.forEach((a) => a.addEventListener("click", () => cmd.close()));
+
+      cmdInput.addEventListener("input", () => {
+        const q = cmdInput.value.trim().toLowerCase();
+        cmdLinks.forEach((a) => {
+          a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? "" : "none";
+        });
+        syncCmdSelection(0);
+      });
+
+      cmdInput.addEventListener("keydown", (e) => {
+        const list = visibleCmdLinks();
+        if (!list.length) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); syncCmdSelection(cmdIndex + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); syncCmdSelection(cmdIndex - 1); }
+        else if (e.key === "Enter") { e.preventDefault(); list[cmdIndex].click(); }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          cmd.open ? cmd.close() : openCmd();
+        }
+      });
+
+      // Photo modal
+      const photoDialog = document.getElementById("photoDialog");
+      document.getElementById("profilePhoto").addEventListener("click", () => {
+        if (typeof photoDialog.showModal === "function") photoDialog.showModal();
+      });
+      document.getElementById("photoClose").addEventListener("click", () => photoDialog.close());
+      photoDialog.addEventListener("click", (e) => { if (e.target === photoDialog) photoDialog.close(); });
+    })();
+  </script>
+</body>
+</html>
