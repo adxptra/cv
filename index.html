@@ -55,7 +55,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      transition: background 250ms var(--ease), color 250ms var(--ease);
+      transition: background 350ms var(--ease), color 350ms var(--ease);
     }
 
     img, .photo-frame, .dock-avatar, dialog.photo-modal img {
@@ -65,94 +65,55 @@
       -webkit-touch-callout: none;
     }
 
-    .progress-rail {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    /* === Seismic Margin Rails (0 JS, CSS Micro-Motion) === */
+    /* === Live Unlimited P/S Seismogram Margin Rail (Left Only) === */
     .seis-margin {
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 72px;
+      left: 8px;
+      width: 78px;
       pointer-events: none;
-      z-index: 10;
+      z-index: 35;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       align-items: center;
-      padding: 96px 0 32px;
-      color: var(--muted);
-      opacity: 0.45;
-    }
-
-    .seis-margin-left {
-      left: 10px;
+      padding: 84px 0 18px;
+      gap: 8px;
       border-right: 1px dashed var(--line);
-    }
-
-    .seis-margin-right {
-      right: 10px;
-      border-left: 1px dashed var(--line);
-    }
-
-    .seis-margin svg.seis-trace {
-      width: 100%;
-      height: 100%;
-      max-height: 56vh;
-    }
-
-    .seis-pendulum {
-      width: 64px;
-      height: 140px;
-      flex-shrink: 0;
     }
 
     .seis-label {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      writing-mode: vertical-rl;
       color: var(--muted);
+      opacity: 0.72;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    @keyframes seisSway {
-      0%, 100% { transform: rotate(-1.6deg); }
-      50%      { transform: rotate(1.6deg); }
-    }
-
-    @keyframes stylusMicro {
-      0%, 100% { transform: translateX(-1px); }
-      50%      { transform: translateX(1.2px); }
-    }
-
-    .seis-stalk {
-      transform-box: fill-box;
-      transform-origin: 50% 100%;
-      animation: seisSway 4.8s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .seis-stylus {
-      animation: stylusMicro 2.6s ease-in-out infinite;
-      will-change: transform;
+    .seis-canvas {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     @media (max-width: 1340px) {
       .seis-margin { display: none; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .seis-stalk, .seis-stylus { animation: none; }
+    .progress-rail {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 80ms linear;
     }
 
     .dock {
       position: sticky; top: 14px; z-index: 70; max-width: 1180px; margin: 14px auto 0;
       padding: 10px 16px; border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
       backdrop-filter: blur(14px); border: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: 0 12px 32px -16px var(--glow);
@@ -170,7 +131,7 @@
     .dock-nav { display: flex; flex-wrap: wrap; gap: 4px; }
     .dock-nav a {
       text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600;
-      padding: 6px 11px; border-radius: 999px;
+      padding: 6px 11px; border-radius: 999px; transition: background 200ms ease, color 200ms ease;
     }
     .dock-nav a:hover, .dock-nav a.active { background: var(--accent-soft); color: var(--accent); }
 
@@ -180,12 +141,13 @@
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       font-size: 0.83rem; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform 220ms var(--ease), border-color 220ms ease, background 220ms ease;
     }
-    .btn:hover { border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
     .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
     [data-theme="dark"] .btn-primary { color: #051018; }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 104px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 96px; position: relative; z-index: 50; }
     .hero { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 18px; margin-top: 10px; align-items: stretch; }
 
     .card {
@@ -193,9 +155,16 @@
       padding: 26px; position: relative; overflow: hidden;
     }
 
+    .hero-main::after {
+      content: ""; position: absolute; inset: auto -90px -90px auto; width: 260px; height: 260px;
+      border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); pointer-events: none;
+    }
+
     .kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
     h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.08; margin: 10px 0 12px; letter-spacing: -0.02em; }
     .rotator { font-family: "IBM Plex Mono", monospace; font-size: 0.94rem; color: var(--accent-2); min-height: 1.6em; margin-bottom: 14px; }
+    .cursor { display: inline-block; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
     .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
     .metric { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
@@ -211,7 +180,7 @@
     .mail-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.83rem; margin-top: 2px; }
     .copy-btn {
       border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
-      border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; cursor: pointer;
+      border-radius: 6px; padding: 1px 7px; font-size: 0.72rem; cursor: pointer;
     }
     .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -220,9 +189,9 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       padding: 11px 6px; border-radius: 12px; border: 1px solid var(--line);
       text-decoration: none; color: var(--ink); font-size: 0.74rem; font-weight: 600;
-      background: var(--surface);
+      background: var(--surface); transition: transform 200ms var(--ease), border-color 200ms ease, color 200ms ease;
     }
-    .idx-link:hover { border-color: var(--accent); color: var(--accent); }
+    .idx-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
     .idx-link i { font-size: 1.2rem; }
 
     .group-box { padding: 13px 15px; border-radius: 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 0.84rem; }
@@ -264,9 +233,9 @@
     .pub-item {
       display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: start;
       padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
-      margin-bottom: 10px;
+      margin-bottom: 10px; transition: transform 220ms var(--ease), border-color 220ms ease;
     }
-    .pub-item:hover { border-color: var(--accent); }
+    .pub-item:hover { transform: translateX(4px); border-color: var(--accent); }
     .pub-code {
       font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
       color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 8px; text-align: center;
@@ -291,6 +260,9 @@
       font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600;
     }
 
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
     dialog.cmd, dialog.photo-modal {
       border: 1px solid var(--line); border-radius: 18px; padding: 18px;
       background: var(--surface); color: var(--ink);
@@ -313,18 +285,19 @@
     }
 
     .toast {
-      position: fixed; left: 18px; bottom: 18px; z-index: 120;
+      position: fixed; right: 18px; bottom: 18px; z-index: 120;
       padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
       background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600;
       box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.35);
       opacity: 0; transform: translateY(10px); pointer-events: none;
-      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     footer {
       max-width: 1180px; margin: 48px auto 32px; padding: 20px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 0.88rem;
+      position: relative; z-index: 50;
     }
 
     @media (max-width: 960px) {
@@ -341,63 +314,12 @@
 <body>
   <div class="progress-rail" id="progressRail"></div>
 
-  <!-- Left Margin: Static Contour / Isoseismal Arcs + Depth Ticks -->
-  <div class="seis-margin seis-margin-left" aria-hidden="true">
-    <span class="seis-label">DEPTH (KM)</span>
-    <svg class="seis-trace" viewBox="0 0 72 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 90 C38 110, 48 160, 0 210" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
-      <path d="M0 115 C28 130, 34 162, 0 185" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
-      <path d="M0 360 C46 390, 52 465, 0 510" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
-      <path d="M0 390 C30 412, 34 458, 0 482" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
-      <line x1="60" y1="40" x2="60" y2="560" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-      <g stroke="currentColor" stroke-opacity="0.45" stroke-width="1">
-        <line x1="52" y1="40" x2="60" y2="40"/>
-        <line x1="55" y1="126" x2="60" y2="126"/>
-        <line x1="52" y1="213" x2="60" y2="213"/>
-        <line x1="55" y1="300" x2="60" y2="300"/>
-        <line x1="52" y1="386" x2="60" y2="386"/>
-        <line x1="55" y1="473" x2="60" y2="473"/>
-        <line x1="52" y1="560" x2="60" y2="560"/>
-      </g>
-      <g fill="currentColor" fill-opacity="0.7" font-family="IBM Plex Mono, monospace" font-size="8.5" text-anchor="end">
-        <text x="49" y="43">0</text>
-        <text x="49" y="216">20</text>
-        <text x="49" y="389">40</text>
-        <text x="49" y="563">60</text>
-      </g>
-    </svg>
-    <span class="seis-label">0–60 KM</span>
-  </div>
-
-  <!-- Right Margin: Static Seismogram Trace + Pendulum Micro-Motion -->
-  <div class="seis-margin seis-margin-right" aria-hidden="true">
-    <span class="seis-label">VERT · Z-COMP</span>
-    <svg class="seis-trace" viewBox="0 0 72 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="36" y1="20" x2="36" y2="580" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4"/>
-      <path d="M36 20 L36 140
-               L34 146 L39 152 L33 158 L41 164 L32 170 L38 176 L35 182 L36 190
-               L36 260
-               L29 266 L44 272 L24 278 L50 284 L18 290 L54 296 L22 302 L48 308
-               L28 314 L43 320 L31 326 L41 332 L33 338 L39 344 L34 352 L37 360
-               L36 375 L36 580"
-            stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-      <g fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">
-        <line x1="12" y1="142" x2="60" y2="142" stroke="var(--accent)" stroke-opacity="0.4" stroke-dasharray="2 2"/>
-        <text x="12" y="138">P</text>
-        <line x1="12" y1="262" x2="60" y2="262" stroke="var(--accent-2)" stroke-opacity="0.45" stroke-dasharray="2 2"/>
-        <text x="12" y="258" fill="var(--accent-2)">S</text>
-      </g>
-    </svg>
-    <svg class="seis-pendulum" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g class="seis-stalk" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round">
-        <line x1="32" y1="122" x2="32" y2="22"/>
-        <circle cx="32" cy="18" r="4.2" fill="var(--accent-soft)"/>
-        <path d="M32 42 L22 32 M32 62 L42 52 M32 82 L23 73" stroke-opacity="0.7"/>
-      </g>
-      <line x1="14" y1="124" x2="50" y2="124" stroke="var(--line)" stroke-width="2"/>
-      <circle class="seis-stylus" cx="32" cy="124" r="2.2" fill="var(--accent-2)"/>
-    </svg>
-  </div>
+  <!-- Left Margin: Unlimited Live Seismogram Recording P & S -->
+  <aside class="seis-margin" aria-hidden="true">
+    <span class="seis-label">STA-L · Z</span>
+    <canvas class="seis-canvas" id="seisLeft"></canvas>
+    <span class="seis-label">P / S REC</span>
+  </aside>
 
   <header class="dock">
     <a class="dock-brand" href="#hero">
@@ -422,11 +344,12 @@
   </header>
 
   <main class="wrap">
+    <!-- Hero -->
     <section id="hero" class="hero">
-      <div class="card hero-main">
+      <div class="card hero-main reveal">
         <span class="kicker">BRIN · Research Center for Geological Disaster</span>
         <h1>Dr. Ade Surya Putra</h1>
-        <div class="rotator">Focus: EQ Source & b-value · Hypocenter Relocation · Coda Attenuation · EEWS</div>
+        <div class="rotator">Focus: <span id="typedTarget"></span><span class="cursor">|</span></div>
         <p style="color:var(--muted); margin:0;">
           Researcher in the Research Organization of Earth Sciences and Maritime, National Research and Innovation
           Agency (BRIN), Indonesia. Specializing in earthquake source characteristics, b-value distributions,
@@ -434,10 +357,10 @@
         </p>
 
         <div class="metrics">
-          <div class="metric"><strong>13</strong><span>Publications</span></div>
-          <div class="metric"><strong>5</strong><span>Copyrights (IP)</span></div>
-          <div class="metric"><strong>7</strong><span>Grants & Projects</span></div>
-          <div class="metric"><strong>5</strong><span>Software Tools</span></div>
+          <div class="metric"><strong data-count="13">13</strong><span>Publications</span></div>
+          <div class="metric"><strong data-count="5">5</strong><span>Copyrights (IP)</span></div>
+          <div class="metric"><strong data-count="7">7</strong><span>Grants & Projects</span></div>
+          <div class="metric"><strong data-count="5">5</strong><span>Software Tools</span></div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
@@ -447,7 +370,7 @@
         </div>
       </div>
 
-      <aside class="card profile-side">
+      <aside class="card profile-side reveal">
         <div class="photo-frame">
           <img id="profilePhoto" src="assets/img/profile.jpg" alt="Profile photo of Dr. Ade Surya Putra" draggable="false">
           <div style="min-width:0;">
@@ -504,7 +427,8 @@
       </aside>
     </section>
 
-    <section id="education">
+    <!-- Education -->
+    <section id="education" class="reveal">
       <div class="sec-head"><h2>Education</h2></div>
       <div class="card">
         <div class="timeline-item">
@@ -534,7 +458,8 @@
       </div>
     </section>
 
-    <section id="experience">
+    <!-- Experience -->
+    <section id="experience" class="reveal">
       <div class="sec-head"><h2>Working Experience</h2></div>
       <div class="grid-2">
         <div class="card">
@@ -572,7 +497,8 @@
       </div>
     </section>
 
-    <section id="ip">
+    <!-- Intellectual Property -->
+    <section id="ip" class="reveal">
       <div class="sec-head">
         <h2>Intellectual Property</h2>
         <span class="kicker">Software Copyrights & Prototypes</span>
@@ -612,7 +538,8 @@
       </div>
     </section>
 
-    <section id="grants">
+    <!-- Grants & Research -->
+    <section id="grants" class="reveal">
       <div class="sec-head">
         <h2>Grants & Research</h2>
         <span class="kicker">Grants, Collaborations & Programs</span>
@@ -666,7 +593,8 @@
       </div>
     </section>
 
-    <section id="skills">
+    <!-- Skills -->
+    <section id="skills" class="reveal">
       <div class="sec-head">
         <h2>Computer Skills</h2>
         <div class="skill-tabs" id="skillTabs">
@@ -695,7 +623,8 @@
       </div>
     </section>
 
-    <section id="publications">
+    <!-- Publications -->
+    <section id="publications" class="reveal">
       <div class="sec-head">
         <h2>Publications (Last 10 Years)</h2>
         <span class="kicker">13 Indexed & Conference Papers</span>
@@ -937,7 +866,8 @@
       </div>
     </section>
 
-    <section id="talks">
+    <!-- Talks & Awards -->
+    <section id="talks" class="reveal">
       <div class="sec-head"><h2>Conferences, Talks & Awards</h2></div>
       <div class="grid-2">
         <div class="card">
@@ -958,7 +888,8 @@
       </div>
     </section>
 
-    <section id="contact">
+    <!-- Contact -->
+    <section id="contact" class="reveal">
       <div class="sec-head"><h2>Contact</h2></div>
       <div class="card" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center;">
         <div>
@@ -1069,7 +1000,6 @@
       })();
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
-
       themeBtn.addEventListener("click", () => {
         applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
       });
@@ -1087,15 +1017,239 @@
         });
       });
 
-      // Scroll progress rail & active nav spy
+      // Typed rotator
+      const terms = ["EQ Source & b-value", "Hypocenter Relocation", "Coda Attenuation", "EEWS", "Phase Picking"];
+      const target = document.getElementById("typedTarget");
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) {
+        target.textContent = terms[0];
+      } else {
+        let ti = 0, ci = 0, deleting = false;
+        const tick = () => {
+          const word = terms[ti];
+          target.textContent = deleting ? word.slice(0, --ci) : word.slice(0, ++ci);
+          let delay = deleting ? 55 : 95;
+          if (!deleting && ci === word.length) { deleting = true; delay = 1400; }
+          else if (deleting && ci === 0) { deleting = false; ti = (ti + 1) % terms.length; delay = 300; }
+          setTimeout(tick, delay);
+        };
+        tick();
+      }
+
+      // === Unlimited Live P & S Waveform Recorder (Left Margin Only) ===
+      const createRecorder = (canvas, phaseOffset, speedPxPerSec, eventIntervalSec) => {
+        if (!canvas) return null;
+        const ctx = canvas.getContext("2d");
+        let w = 78, h = 600, dpr = 1;
+        let samples = [];
+        let accScroll = 0;
+        let sampleClock = 0;
+        let eventTimer = eventIntervalSec * 0.45;
+        let burstState = null;
+        let lastTime = performance.now();
+
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(40, Math.round(rect.width));
+          h = Math.max(120, Math.round(rect.height));
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          const needed = Math.ceil(h / 2) + 8;
+          while (samples.length < needed) samples.push({ v: 0, kind: "n", marker: null });
+          if (samples.length > needed) samples = samples.slice(samples.length - needed);
+        };
+
+        const sampleValue = (t, dt) => {
+          eventTimer -= dt;
+          if (!burstState && eventTimer <= 0) {
+            const lag = 3.2 + Math.random() * 2.4;
+            burstState = {
+              phase: "P",
+              t: 0,
+              dur: 1.35,
+              amp: 0.42 + Math.random() * 0.25,
+              lag,
+              sTriggered: false
+            };
+            eventTimer = eventIntervalSec + Math.random() * 5.5;
+          }
+
+          let kind = "n";
+          let marker = null;
+          let amp = 0.055;
+
+          if (burstState) {
+            burstState.t += dt;
+            if (burstState.phase === "P") {
+              if (burstState.t < 0.08) marker = "P";
+              const env = Math.sin(Math.min(1, burstState.t / burstState.dur) * Math.PI) * Math.exp(-burstState.t * 1.4);
+              amp += burstState.amp * env;
+              kind = "p";
+              if (!burstState.sTriggered && burstState.t >= burstState.lag) {
+                burstState.phase = "S";
+                burstState.t = 0;
+                burstState.dur = 2.6;
+                burstState.amp = burstState.amp * 1.75;
+                burstState.sTriggered = true;
+                marker = "S";
+              }
+            } else {
+              const env = Math.sin(Math.min(1, burstState.t / burstState.dur) * Math.PI) * Math.exp(-burstState.t * 0.85);
+              amp += burstState.amp * env;
+              kind = "s";
+              if (burstState.t >= burstState.dur) burstState.phase = "DONE";
+            }
+            if (burstState.phase === "DONE") burstState = null;
+          }
+
+          const s = t * 18 + phaseOffset;
+          const wave =
+            Math.sin(s * 1.15) * 0.55 +
+            Math.sin(s * 2.73 + 0.8) * 0.3 +
+            Math.cos(s * 5.1 + phaseOffset) * 0.15;
+
+          return { v: Math.max(-1, Math.min(1, wave * amp)), kind, marker };
+        };
+
+        const seedInitial = () => {
+          resize();
+          const count = samples.length;
+          for (let i = 0; i < count; i++) {
+            sampleClock += 0.035;
+            samples[i] = sampleValue(sampleClock, 0.035);
+          }
+          const pIdx = Math.max(4, Math.floor(count * 0.32));
+          const sIdx = Math.min(count - 6, Math.floor(count * 0.62));
+          samples[pIdx].marker = "P";
+          samples[sIdx].marker = "S";
+        };
+
+        const draw = (now) => {
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          if (!reducedMotion) {
+            accScroll += dt * speedPxPerSec;
+            while (accScroll >= 2) {
+              accScroll -= 2;
+              sampleClock += 0.035;
+              samples.pop();
+              samples.unshift(sampleValue(sampleClock, 0.035));
+            }
+          }
+
+          const styles = getComputedStyle(document.documentElement);
+          const accent = styles.getPropertyValue("--accent").trim() || "#0f5c6e";
+          const accent2 = styles.getPropertyValue("--accent-2").trim() || "#b45309";
+          const muted = styles.getPropertyValue("--muted").trim() || "#4b5563";
+
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.52;
+          const maxAmp = w * 0.34;
+
+          ctx.strokeStyle = muted;
+          ctx.globalAlpha = 0.18;
+          ctx.setLineDash([3, 5]);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, 0);
+          ctx.lineTo(cx, h);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.lineWidth = 1.35;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          for (let i = 1; i < samples.length; i++) {
+            const y0 = (i - 1) * 2;
+            const y1 = i * 2;
+            const x0 = cx + samples[i - 1].v * maxAmp;
+            const x1 = cx + samples[i].v * maxAmp;
+            const k = samples[i].kind;
+            ctx.strokeStyle = k === "s" ? accent2 : accent;
+            ctx.globalAlpha = k === "n" ? 0.42 : 0.85;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1, y1);
+            ctx.stroke();
+          }
+
+          ctx.font = '600 9px "IBM Plex Mono", monospace';
+          ctx.textBaseline = "middle";
+          for (let i = 0; i < samples.length; i++) {
+            const m = samples[i].marker;
+            if (!m) continue;
+            const y = i * 2;
+            const isP = m === "P";
+            ctx.strokeStyle = isP ? accent : accent2;
+            ctx.fillStyle = isP ? accent : accent2;
+            ctx.globalAlpha = 0.72;
+            ctx.setLineDash([2, 2]);
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(4, y);
+            ctx.lineTo(w - 4, y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillText(m, 5, y - 7);
+          }
+
+          ctx.restore();
+          requestAnimationFrame(draw);
+        };
+
+        seedInitial();
+        window.addEventListener("resize", resize, { passive: true });
+        requestAnimationFrame(draw);
+      };
+
+      createRecorder(document.getElementById("seisLeft"), 0.0, 26, 9.5);
+
+      // Metric counters
+      const animateCount = (el) => {
+        if (el.dataset.counted) return;
+        el.dataset.counted = "1";
+        const end = parseFloat(el.dataset.count || el.textContent);
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        if (Number.isNaN(end) || reducedMotion) return;
+        const startTime = performance.now();
+        const duration = 700;
+        const step = (now) => {
+          const p = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (end * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      // Scroll progress rail
       const rail = document.getElementById("progressRail");
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        rail.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      }, { passive: true });
+
+      // Reveal + active nav spy
       const navLinks = [...document.querySelectorAll(".dock-nav a")];
       const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
-      const onScroll = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        rail.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            e.target.querySelectorAll("[data-count]").forEach(animateCount);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
+      const setActiveNav = () => {
         const y = window.scrollY + 140;
         let currentId = "";
         for (const sec of sections) {
@@ -1103,8 +1257,8 @@
         }
         navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
       };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      window.addEventListener("scroll", setActiveNav, { passive: true });
+      setActiveNav();
 
       // Copy buttons
       document.querySelectorAll("[data-copy]").forEach((btn) => {
@@ -1311,7 +1465,7 @@
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          cmd.hasAttribute("open") ? cmd.close() : openCmd();
+          cmd.open ? cmd.close() : openCmd();
         }
       });
 
