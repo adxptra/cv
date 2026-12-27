@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Ade Surya Putra — Researcher, Seismologist (BRIN)</title>
-  <meta name="description" content="Curriculum Vitae and research portfolio of Ade Surya Putra, Researcher at BRIN (Research Center for Geological Disaster).">
-  <meta property="og:title" content="Ade Surya Putra — BRIN Researcher CV">
+  <title>Dr. Ade Surya Putra — Researcher, Seismologist (BRIN)</title>
+  <meta name="description" content="Curriculum Vitae and research portfolio of Dr. Ade Surya Putra, Researcher at BRIN (Research Center for Geological Disaster).">
+  <meta property="og:title" content="Dr. Ade Surya Putra — BRIN Researcher CV">
   <meta property="og:description" content="Earthquake source physics, b-value, hypocenter relocation, seismic software (SeisTrimmer), and EEWS.">
   <meta property="og:type" content="website">
 
@@ -55,10 +55,9 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      transition: background 350ms var(--ease), color 350ms var(--ease);
+      transition: background 250ms var(--ease), color 250ms var(--ease);
     }
 
-    /* Casual drag & selection deterrence for images only */
     img, .photo-frame, .dock-avatar, dialog.photo-modal img {
       -webkit-user-drag: none;
       user-select: none;
@@ -69,13 +68,91 @@
     .progress-rail {
       position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 90;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 80ms linear;
+    }
+
+    /* === Seismic Margin Rails (0 JS, CSS Micro-Motion) === */
+    .seis-margin {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 72px;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 96px 0 32px;
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    .seis-margin-left {
+      left: 10px;
+      border-right: 1px dashed var(--line);
+    }
+
+    .seis-margin-right {
+      right: 10px;
+      border-left: 1px dashed var(--line);
+    }
+
+    .seis-margin svg.seis-trace {
+      width: 100%;
+      height: 100%;
+      max-height: 56vh;
+    }
+
+    .seis-pendulum {
+      width: 64px;
+      height: 140px;
+      flex-shrink: 0;
+    }
+
+    .seis-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    @keyframes seisSway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50%      { transform: rotate(1.6deg); }
+    }
+
+    @keyframes stylusMicro {
+      0%, 100% { transform: translateX(-1px); }
+      50%      { transform: translateX(1.2px); }
+    }
+
+    .seis-stalk {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: seisSway 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .seis-stylus {
+      animation: stylusMicro 2.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @media (max-width: 1340px) {
+      .seis-margin { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .seis-stalk, .seis-stylus { animation: none; }
     }
 
     .dock {
       position: sticky; top: 14px; z-index: 70; max-width: 1180px; margin: 14px auto 0;
       padding: 10px 16px; border-radius: 999px;
-      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
       backdrop-filter: blur(14px); border: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: 0 12px 32px -16px var(--glow);
@@ -93,7 +170,7 @@
     .dock-nav { display: flex; flex-wrap: wrap; gap: 4px; }
     .dock-nav a {
       text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600;
-      padding: 6px 11px; border-radius: 999px; transition: background 200ms ease, color 200ms ease;
+      padding: 6px 11px; border-radius: 999px;
     }
     .dock-nav a:hover, .dock-nav a.active { background: var(--accent-soft); color: var(--accent); }
 
@@ -103,13 +180,12 @@
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       font-size: 0.83rem; font-weight: 600; text-decoration: none; cursor: pointer;
-      transition: transform 220ms var(--ease), border-color 220ms ease, background 220ms ease;
     }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .btn:hover { border-color: var(--accent); }
     .btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
     [data-theme="dark"] .btn-primary { color: #051018; }
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 96px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 104px; }
     .hero { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 18px; margin-top: 10px; align-items: stretch; }
 
     .card {
@@ -117,16 +193,9 @@
       padding: 26px; position: relative; overflow: hidden;
     }
 
-    .hero-main::after {
-      content: ""; position: absolute; inset: auto -90px -90px auto; width: 260px; height: 260px;
-      border-radius: 50%; background: radial-gradient(circle, var(--glow), transparent 70%); pointer-events: none;
-    }
-
     .kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
     h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 4.2vw, 3.05rem); line-height: 1.08; margin: 10px 0 12px; letter-spacing: -0.02em; }
     .rotator { font-family: "IBM Plex Mono", monospace; font-size: 0.94rem; color: var(--accent-2); min-height: 1.6em; margin-bottom: 14px; }
-    .cursor { display: inline-block; animation: blink 1s steps(2) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
 
     .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
     .metric { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
@@ -142,7 +211,7 @@
     .mail-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.83rem; margin-top: 2px; }
     .copy-btn {
       border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
-      border-radius: 6px; padding: 1px 7px; font-size: 0.72rem; cursor: pointer;
+      border-radius: 6px; padding: 2px 8px; font-size: 0.72rem; cursor: pointer;
     }
     .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -151,9 +220,9 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       padding: 11px 6px; border-radius: 12px; border: 1px solid var(--line);
       text-decoration: none; color: var(--ink); font-size: 0.74rem; font-weight: 600;
-      background: var(--surface); transition: transform 200ms var(--ease), border-color 200ms ease, color 200ms ease;
+      background: var(--surface);
     }
-    .idx-link:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .idx-link:hover { border-color: var(--accent); color: var(--accent); }
     .idx-link i { font-size: 1.2rem; }
 
     .group-box { padding: 13px 15px; border-radius: 14px; background: var(--surface-2); display: grid; gap: 4px; font-size: 0.84rem; }
@@ -195,9 +264,9 @@
     .pub-item {
       display: grid; grid-template-columns: 74px 1fr auto; gap: 14px; align-items: start;
       padding: 16px 20px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface);
-      margin-bottom: 10px; transition: transform 220ms var(--ease), border-color 220ms ease;
+      margin-bottom: 10px;
     }
-    .pub-item:hover { transform: translateX(4px); border-color: var(--accent); }
+    .pub-item:hover { border-color: var(--accent); }
     .pub-code {
       font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 500;
       color: var(--accent); background: var(--accent-soft); padding: 5px 8px; border-radius: 8px; text-align: center;
@@ -222,9 +291,6 @@
       font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 600;
     }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
-    .reveal.in { opacity: 1; transform: none; }
-
     dialog.cmd, dialog.photo-modal {
       border: 1px solid var(--line); border-radius: 18px; padding: 18px;
       background: var(--surface); color: var(--ink);
@@ -247,12 +313,12 @@
     }
 
     .toast {
-      position: fixed; right: 18px; bottom: 18px; z-index: 120;
+      position: fixed; left: 18px; bottom: 18px; z-index: 120;
       padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
       background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600;
       box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.35);
       opacity: 0; transform: translateY(10px); pointer-events: none;
-      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
@@ -275,9 +341,67 @@
 <body>
   <div class="progress-rail" id="progressRail"></div>
 
+  <!-- Left Margin: Static Contour / Isoseismal Arcs + Depth Ticks -->
+  <div class="seis-margin seis-margin-left" aria-hidden="true">
+    <span class="seis-label">DEPTH (KM)</span>
+    <svg class="seis-trace" viewBox="0 0 72 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 90 C38 110, 48 160, 0 210" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+      <path d="M0 115 C28 130, 34 162, 0 185" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+      <path d="M0 360 C46 390, 52 465, 0 510" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+      <path d="M0 390 C30 412, 34 458, 0 482" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
+      <line x1="60" y1="40" x2="60" y2="560" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+      <g stroke="currentColor" stroke-opacity="0.45" stroke-width="1">
+        <line x1="52" y1="40" x2="60" y2="40"/>
+        <line x1="55" y1="126" x2="60" y2="126"/>
+        <line x1="52" y1="213" x2="60" y2="213"/>
+        <line x1="55" y1="300" x2="60" y2="300"/>
+        <line x1="52" y1="386" x2="60" y2="386"/>
+        <line x1="55" y1="473" x2="60" y2="473"/>
+        <line x1="52" y1="560" x2="60" y2="560"/>
+      </g>
+      <g fill="currentColor" fill-opacity="0.7" font-family="IBM Plex Mono, monospace" font-size="8.5" text-anchor="end">
+        <text x="49" y="43">0</text>
+        <text x="49" y="216">20</text>
+        <text x="49" y="389">40</text>
+        <text x="49" y="563">60</text>
+      </g>
+    </svg>
+    <span class="seis-label">0–60 KM</span>
+  </div>
+
+  <!-- Right Margin: Static Seismogram Trace + Pendulum Micro-Motion -->
+  <div class="seis-margin seis-margin-right" aria-hidden="true">
+    <span class="seis-label">VERT · Z-COMP</span>
+    <svg class="seis-trace" viewBox="0 0 72 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="36" y1="20" x2="36" y2="580" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 4"/>
+      <path d="M36 20 L36 140
+               L34 146 L39 152 L33 158 L41 164 L32 170 L38 176 L35 182 L36 190
+               L36 260
+               L29 266 L44 272 L24 278 L50 284 L18 290 L54 296 L22 302 L48 308
+               L28 314 L43 320 L31 326 L41 332 L33 338 L39 344 L34 352 L37 360
+               L36 375 L36 580"
+            stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">
+        <line x1="12" y1="142" x2="60" y2="142" stroke="var(--accent)" stroke-opacity="0.4" stroke-dasharray="2 2"/>
+        <text x="12" y="138">P</text>
+        <line x1="12" y1="262" x2="60" y2="262" stroke="var(--accent-2)" stroke-opacity="0.45" stroke-dasharray="2 2"/>
+        <text x="12" y="258" fill="var(--accent-2)">S</text>
+      </g>
+    </svg>
+    <svg class="seis-pendulum" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="seis-stalk" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round">
+        <line x1="32" y1="122" x2="32" y2="22"/>
+        <circle cx="32" cy="18" r="4.2" fill="var(--accent-soft)"/>
+        <path d="M32 42 L22 32 M32 62 L42 52 M32 82 L23 73" stroke-opacity="0.7"/>
+      </g>
+      <line x1="14" y1="124" x2="50" y2="124" stroke="var(--line)" stroke-width="2"/>
+      <circle class="seis-stylus" cx="32" cy="124" r="2.2" fill="var(--accent-2)"/>
+    </svg>
+  </div>
+
   <header class="dock">
     <a class="dock-brand" href="#hero">
-      <img class="dock-avatar" src="assets/img/profile.jpg" alt="Ade Surya Putra" draggable="false">
+      <img class="dock-avatar" src="assets/img/profile.jpg" alt="Dr. Ade Surya Putra" draggable="false">
       <span>Ade Surya Putra</span>
     </a>
 
@@ -298,12 +422,11 @@
   </header>
 
   <main class="wrap">
-    <!-- Hero -->
     <section id="hero" class="hero">
-      <div class="card hero-main reveal">
+      <div class="card hero-main">
         <span class="kicker">BRIN · Research Center for Geological Disaster</span>
-        <h1>Ade Surya Putra</h1>
-        <div class="rotator">Focus: <span id="typedTarget"></span><span class="cursor">|</span></div>
+        <h1>Dr. Ade Surya Putra</h1>
+        <div class="rotator">Focus: EQ Source & b-value · Hypocenter Relocation · Coda Attenuation · EEWS</div>
         <p style="color:var(--muted); margin:0;">
           Researcher in the Research Organization of Earth Sciences and Maritime, National Research and Innovation
           Agency (BRIN), Indonesia. Specializing in earthquake source characteristics, b-value distributions,
@@ -311,21 +434,22 @@
         </p>
 
         <div class="metrics">
-          <div class="metric"><strong data-count="13">13</strong><span>Publications</span></div>
-          <div class="metric"><strong data-count="5">5</strong><span>Copyrights (IP)</span></div>
-          <div class="metric"><strong data-count="3">3</strong><span>Grants / Projects</span></div>
+          <div class="metric"><strong>13</strong><span>Publications</span></div>
+          <div class="metric"><strong>5</strong><span>Copyrights (IP)</span></div>
+          <div class="metric"><strong>7</strong><span>Grants & Projects</span></div>
+          <div class="metric"><strong>5</strong><span>Software Tools</span></div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;">
           <a class="btn btn-primary" href="assets/cv.pdf"><i class="bi bi-file-earmark-pdf"></i> Download CV (PDF)</a>
           <a class="btn" href="#ip"><i class="bi bi-patch-check"></i> Intellectual Property</a>
           <a class="btn" href="#grants"><i class="bi bi-award"></i> Grants & Research</a>
         </div>
       </div>
 
-      <aside class="card profile-side reveal">
+      <aside class="card profile-side">
         <div class="photo-frame">
-          <img id="profilePhoto" src="assets/img/profile.jpg" alt="Profile photo of Ade Surya Putra" draggable="false">
+          <img id="profilePhoto" src="assets/img/profile.jpg" alt="Profile photo of Dr. Ade Surya Putra" draggable="false">
           <div style="min-width:0;">
             <div class="kicker">Contacts & Domicile</div>
             <div style="font-weight:700; font-size:1.05rem;">Tangerang, Banten, Indonesia</div>
@@ -373,19 +497,18 @@
         </div>
 
         <div class="meta-pills">
-          <div class="meta-pill"><strong>3.92</strong> Ph.D. GPA</div>
           <div class="meta-pill"><strong>13</strong> Papers</div>
           <div class="meta-pill"><strong>5</strong> Copyrights</div>
+          <div class="meta-pill"><strong>7</strong> Grants</div>
         </div>
       </aside>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="reveal">
+    <section id="education">
       <div class="sec-head"><h2>Education</h2></div>
       <div class="card">
         <div class="timeline-item">
-          <span class="meta-tag">Apr. 2019 – Oct. 2023 · GPA 3.92/4.00</span>
+          <span class="meta-tag">Apr. 2019 – Oct. 2023</span>
           <h4>Ph.D. in Geophysical Engineering — Bandung Institute of Technology (ITB)</h4>
           <p style="color:var(--muted); margin:4px 0 0;">
             Supervisors: Prof. Nanang T. Puspito, Prof. Andri D. Nugraha, and Dr. David P. Sahara.<br>
@@ -393,7 +516,7 @@
           </p>
         </div>
         <div class="timeline-item">
-          <span class="meta-tag">Aug. 2017 – Apr. 2019 · GPA 3.58/4.00</span>
+          <span class="meta-tag">Aug. 2017 – Apr. 2019</span>
           <h4>M.Eng. in Geophysical Engineering — Bandung Institute of Technology (ITB)</h4>
           <p style="color:var(--muted); margin:4px 0 0;">
             Supervisors: Prof. Nanang T. Puspito and Prof. Andri D. Nugraha.<br>
@@ -401,7 +524,7 @@
           </p>
         </div>
         <div class="timeline-item">
-          <span class="meta-tag">Aug. 2011 – Oct. 2015 · GPA 3.38/4.00</span>
+          <span class="meta-tag">Aug. 2011 – Oct. 2015</span>
           <h4>B.Sc. in Physics — University of Sriwijaya (UNSRI)</h4>
           <p style="color:var(--muted); margin:4px 0 0;">
             Supervisor: Erni, B.Sc., M.Eng.<br>
@@ -411,8 +534,7 @@
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="reveal">
+    <section id="experience">
       <div class="sec-head"><h2>Working Experience</h2></div>
       <div class="grid-2">
         <div class="card">
@@ -450,8 +572,7 @@
       </div>
     </section>
 
-    <!-- Intellectual Property -->
-    <section id="ip" class="reveal">
+    <section id="ip">
       <div class="sec-head">
         <h2>Intellectual Property</h2>
         <span class="kicker">Software Copyrights & Prototypes</span>
@@ -491,8 +612,7 @@
       </div>
     </section>
 
-    <!-- Grants & Research -->
-    <section id="grants" class="reveal">
+    <section id="grants">
       <div class="sec-head">
         <h2>Grants & Research</h2>
         <span class="kicker">Grants, Collaborations & Programs</span>
@@ -502,7 +622,7 @@
           <span class="meta-tag">RIIM Competition Grant 2026 · BRIN</span>
           <h3 style="margin:4px 0;">Development of Earthquake Early Warning System (EEWS) Processing in West Java, Indonesia</h3>
           <p style="color:var(--muted); margin:0;">
-            Supporting SATREPS <em>Development of End to End Earthquake Early Warning Response System</em> · Ade Surya Putra, Research Organization for Earth Sciences and Maritime, BRIN.
+            Supporting SATREPS <em>Development of End to End Earthquake Early Warning Response System</em> · Dr. Ade Surya Putra, Research Organization for Earth Sciences and Maritime, BRIN.
           </p>
         </div>
         <div class="card stack-row">
@@ -546,8 +666,7 @@
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="reveal">
+    <section id="skills">
       <div class="sec-head">
         <h2>Computer Skills</h2>
         <div class="skill-tabs" id="skillTabs">
@@ -576,8 +695,7 @@
       </div>
     </section>
 
-    <!-- Publications -->
-    <section id="publications" class="reveal">
+    <section id="publications">
       <div class="sec-head">
         <h2>Publications (Last 10 Years)</h2>
         <span class="kicker">13 Indexed & Conference Papers</span>
@@ -819,8 +937,7 @@
       </div>
     </section>
 
-    <!-- Talks & Awards -->
-    <section id="talks" class="reveal">
+    <section id="talks">
       <div class="sec-head"><h2>Conferences, Talks & Awards</h2></div>
       <div class="grid-2">
         <div class="card">
@@ -841,8 +958,7 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="reveal">
+    <section id="contact">
       <div class="sec-head"><h2>Contact</h2></div>
       <div class="card" style="display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center;">
         <div>
@@ -890,35 +1006,28 @@
 
   <dialog class="photo-modal" id="photoDialog">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong>Ade Surya Putra</strong>
+      <strong>Dr. Ade Surya Putra</strong>
       <button class="btn" id="photoClose" type="button">Close</button>
     </div>
-    <img src="assets/img/profile.jpg" alt="Ade Surya Putra" draggable="false">
+    <img src="assets/img/profile.jpg" alt="Dr. Ade Surya Putra" draggable="false">
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer>
-    <span>© Ade Surya Putra · CV updated June 5, 2026 (IP & Grants up to Dec 2026)</span>
+    <span>© Dr. Ade Surya Putra · CV updated June 5, 2026 (IP & Grants up to Dec 2026)</span>
     <span>Press <kbd>Ctrl+K</kbd> for quick jump</span>
   </footer>
 
   <script>
     (() => {
-      // Casual image deterrence (contextmenu & dragstart on <img> only)
       document.addEventListener("contextmenu", (e) => {
-        if (e.target && e.target.closest && e.target.closest("img")) {
-          e.preventDefault();
-        }
+        if (e.target && e.target.closest && e.target.closest("img")) e.preventDefault();
       });
       document.addEventListener("dragstart", (e) => {
-        if (e.target && e.target.closest && e.target.closest("img")) {
-          e.preventDefault();
-        }
+        if (e.target && e.target.closest && e.target.closest("img")) e.preventDefault();
       });
-      document.querySelectorAll("img").forEach((img) => {
-        img.setAttribute("draggable", "false");
-      });
+      document.querySelectorAll("img").forEach((img) => img.setAttribute("draggable", "false"));
 
       const toastEl = document.getElementById("toast");
       let toastTimer = null;
@@ -947,7 +1056,7 @@
         }
       };
 
-      // Theme persistence (localStorage + system preference)
+      // Theme persistence
       const THEME_KEY = "cv_theme";
       const themeBtn = document.getElementById("themeBtn");
       const applyTheme = (theme) => {
@@ -960,11 +1069,12 @@
       })();
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
       themeBtn.addEventListener("click", () => {
         applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
       });
 
-      // Avatar fallback if image file is missing
+      // Avatar fallback
       const makeInitialsDataUrl = (initials = "AS") => {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><rect width="100%" height="100%" fill="#0f5c6e"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="56" font-weight="700">${initials}</text></svg>`;
         return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -977,66 +1087,15 @@
         });
       });
 
-      // Typed rotator
-      const terms = ["EQ Source & b-value", "Hypocenter Relocation", "Coda Attenuation", "EEWS", "Phase Picking"];
-      const target = document.getElementById("typedTarget");
-      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reducedMotion) {
-        target.textContent = terms[0];
-      } else {
-        let ti = 0, ci = 0, deleting = false;
-        const tick = () => {
-          const word = terms[ti];
-          target.textContent = deleting ? word.slice(0, --ci) : word.slice(0, ++ci);
-          let delay = deleting ? 55 : 95;
-          if (!deleting && ci === word.length) { deleting = true; delay = 1400; }
-          else if (deleting && ci === 0) { deleting = false; ti = (ti + 1) % terms.length; delay = 300; }
-          setTimeout(tick, delay);
-        };
-        tick();
-      }
-
-      // Metric counters on first reveal
-      const animateCount = (el) => {
-        if (el.dataset.counted) return;
-        el.dataset.counted = "1";
-        const end = parseFloat(el.dataset.count || el.textContent);
-        const decimals = parseInt(el.dataset.decimals || "0", 10);
-        if (Number.isNaN(end) || reducedMotion) return;
-        const startTime = performance.now();
-        const duration = 700;
-        const step = (now) => {
-          const p = Math.min(1, (now - startTime) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = (end * eased).toFixed(decimals);
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-
-      // Scroll progress rail
+      // Scroll progress rail & active nav spy
       const rail = document.getElementById("progressRail");
-      window.addEventListener("scroll", () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        rail.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-      }, { passive: true });
-
-      // Reveal + active nav spy
       const navLinks = [...document.querySelectorAll(".dock-nav a")];
       const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            e.target.querySelectorAll("[data-count]").forEach(animateCount);
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        rail.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
 
-      const setActiveNav = () => {
         const y = window.scrollY + 140;
         let currentId = "";
         for (const sec of sections) {
@@ -1044,10 +1103,10 @@
         }
         navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
       };
-      window.addEventListener("scroll", setActiveNav, { passive: true });
-      setActiveNav();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
 
-      // Copy buttons (emails & DOI)
+      // Copy buttons
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const text = btn.dataset.copy;
@@ -1076,7 +1135,7 @@
         });
       });
 
-      // Citation & BibTeX generator + modal
+      // Citation modal
       const citeDialog = document.getElementById("citeDialog");
       const citeBox = document.getElementById("citeBox");
       const citeTitle = document.getElementById("citeTitle");
@@ -1204,7 +1263,7 @@
         });
       });
 
-      // Command palette with keyboard navigation
+      // Command palette
       const cmd = document.getElementById("cmdDialog");
       const cmdInput = document.getElementById("cmdInput");
       const cmdLinks = [...document.querySelectorAll("#cmdList a")];
@@ -1252,7 +1311,7 @@
       window.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          cmd.open ? cmd.close() : openCmd();
+          cmd.hasAttribute("open") ? cmd.close() : openCmd();
         }
       });
 
